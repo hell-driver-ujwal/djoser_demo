@@ -1,0 +1,32 @@
+GET http://127.0.0.1:8000/auth/users/me/ HTTP/1.1
+Authorization: JWT eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk4MDE2OTYxLCJpYXQiOjE3OTgwMTY2NjEsImp0aSI6IjQ5MTE1MjcyZGIxMDRiZmZhMDg1ZjRkOWU5YjI4MmUxIiwidXNlcl9pZCI6IjEifQ.L2Q7F_5zhBpttzgIO6T4mWDSkAmjw0FKN1s5cOpz1_Y
+
+###
+POST http://127.0.0.1:8000/auth/token/login/ HTTP/1.1
+Content-Type: application/json
+
+{
+    "username":"ujwal" ,
+    "password":"1234"
+}
+
+###
+POST http://127.0.0.1:8000/auth/token/logout/
+Authorization: Token 2c4883079f4e1425213218680f89091cd044c370
+
+###
+POST http://127.0.0.1:8000/auth/jwt/create/ HTTP/1.1
+Content-Type: application/json
+
+{
+    "username":"ujwal" ,
+    "password":"1234"
+}
+
+###
+POST http://127.0.0.1:8000/auth/jwt/refresh/ HTTP/1.1
+Content-Type: application/json
+
+{
+    "refresh":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoicmVmcmVzaCIsImV4cCI6MTc5ODEwMzA1MSwiaWF0IjoxNzk4MDE2NjUxLCJqdGkiOiJjOTIzZTQ0M2JlZTM0Y2UyOGVkYmFkMDdhMTI5ZWU2MyIsInVzZXJfaWQiOiIxIn0.n4B1wyB5H01y7Ct5_yekZcZcy3hUIb5BXMZAYbZqlkQ"
+}
