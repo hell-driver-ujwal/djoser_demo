@@ -1,8 +1,10 @@
 import React, {useState, useContext} from "react";
 import { AuthContext } from "../AuthContext";
+import { Navigate, useNavigate } from "react-router-dom";
 
 export const Login = () =>{
-    const {user, login} = useContext(AuthContext);
+    const navigate = useNavigate();
+    const {login} = useContext(AuthContext);
     const [username, setUsername] = useState('');
     const [password, setPassword] = useState('');
 
@@ -10,10 +12,10 @@ export const Login = () =>{
         e.preventDefault();
         const success = await login(username, password);
         if (success){
-            console.log("SUCCESS")
+            navigate('/dashboard');
 
         }else {
-            console.log("FAIL!")
+            console.log("FAIL!");
         }
     }
 
